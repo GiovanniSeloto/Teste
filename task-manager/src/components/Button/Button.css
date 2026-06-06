@@ -1,0 +1,21 @@
+.ButtonArea{
+    position:absolute;
+    top:20px;
+    right:20px;
+}
+
+.Button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 24px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.Button:hover{
+    background:#1d4ed8;
+}

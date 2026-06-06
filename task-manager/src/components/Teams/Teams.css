@@ -1,0 +1,48 @@
+.Teams{
+    width:100%;
+    max-width:280px;
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+.Teams h1{
+    font-size:1.5rem;
+    color:#1f2937;
+    margin-bottom:20px;
+}
+
+.SelectionTeams{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+.Content{
+    flex:1;
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    position:relative;
+
+}
+@media (max-width: 900px) {
+    .Teams {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .Teams {
+        padding: 16px;
+    }
+
+    .Teams h1 {
+        font-size: 1.25rem;
+    }
+}
