@@ -1,0 +1,130 @@
+.UserRegisterOpenButton {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #111827;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.UserRegisterOpenButton:hover {
+    background: #374151;
+}
+
+.UserModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(17, 24, 39, 0.58);
+}
+
+.UserModal {
+    width: min(100%, 420px);
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+}
+
+.UserModal h2 {
+    margin-bottom: 18px;
+    color: #111827;
+    font-size: 22px;
+}
+
+.UserForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+}
+
+.UserInput {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    color: #111827;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.UserInput:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+}
+
+.UserCheckbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #374151;
+    font-size: 14px;
+}
+
+.UserError,
+.UserSuccess {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.UserError {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.UserSuccess {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.UserModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.UserCancelButton,
+.UserSubmitButton {
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.UserCancelButton {
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+}
+
+.UserSubmitButton {
+    border: none;
+    background: #667eea;
+    color: white;
+}
+
+.UserCancelButton:disabled,
+.UserSubmitButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .UserRegisterOpenButton {
+        width: 100%;
+    }
+}

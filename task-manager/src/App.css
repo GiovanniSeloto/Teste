@@ -1,13 +1,9 @@
-/* App.css - Centralização da página */
-
-/* Reset básico */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Fundo da página */
 body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
@@ -17,7 +13,6 @@ body {
     padding: 20px;
 }
 
-/* Container principal - centralizado */
 .Content-Container {
     max-width: 1200px;
     width: 100%;
@@ -28,21 +23,43 @@ body {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-/* Layout interno - mantém a organização */
-.Content {
+.AppActions {
     display: flex;
-    gap: 30px;
-    margin-top: 30px;
+    justify-content: flex-end;
+    margin-bottom: 24px;
 }
 
-/* Responsividade - no celular fica empilhado */
+.WorkspaceLayout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.Content {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    position: relative;
+}
+
 @media (max-width: 768px) {
-    .Content {
+    .WorkspaceLayout {
         flex-direction: column;
+    }
+
+    .AppActions {
+        justify-content: stretch;
     }
     
     .Content-Container {
         padding: 24px;
+    }
+
+    .Content {
+        width: 100%;
     }
 }
 
