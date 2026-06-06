@@ -23,7 +23,7 @@ public class TeamController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void saveTeam(@RequestBody TeamDto teamDto) {
-        teamServices.save(teamDto);
+    public TeamDto saveTeam(@RequestBody TeamDto teamDto) {
+        return teamServices.save(teamDto);
     }
 }

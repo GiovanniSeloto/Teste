@@ -144,6 +144,20 @@ textarea.inputTex {
     box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
 }
 
+.adTask:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.adTask:disabled::before {
+    display: none;
+}
+
+.adTask:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
 .adTask:active {
     transform: translateY(0);
 }

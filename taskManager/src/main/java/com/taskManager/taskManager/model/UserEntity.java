@@ -1,5 +1,6 @@
 package com.taskManager.taskManager.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -32,8 +33,10 @@ public class UserEntity {
             joinColumns = @JoinColumn(name = "id_user"),
             inverseJoinColumns =  @JoinColumn(name = "id_task")
             )
+    @JsonIgnore
     private List<TaskEntity> tasks = new ArrayList<>();
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<UserTeamEntity> teams = new ArrayList<>();
 }

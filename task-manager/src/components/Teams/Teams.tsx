@@ -10,8 +10,14 @@ interface TeamsProps {
 
 export function Teams({ selectedTeamId, onTeamChange }: TeamsProps){
     const [teams, setTeams] = useState<TeamData[]>([]);
+    const [formData, setFormData] = useState({
+        name: '',
+        description: '',
+    });
     const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
 
     useEffect(() => {
         let isActive = true;
@@ -49,6 +55,46 @@ export function Teams({ selectedTeamId, onTeamChange }: TeamsProps){
         onTeamChange(value ? Number(value) : undefined);
     };
 
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = event.target;
+        setFormData((currentData) => ({
+            ...currentData,
+            [name]: value,
+        }));
+    };
+
+    const handleSubmit = async (event: React.FormEvent) => {
+        event.preventDefault();
+        setError('');
+        setSuccess('');
+
+        if (!formData.name.trim()) {
+            setError('O nome da equipe e obrigatorio.');
+            return;
+        }
+
+        setSaving(true);
+
+        try {
+            const response = await teamApi.create({
+                name: formData.name,
+                description: formData.description,
+            });
+
+            setTeams((currentTeams) => [...currentTeams, response.data]);
+            setFormData({
+                name: '',
+                description: '',
+            });
+            onTeamChange(response.data.id_team);
+            setSuccess('Equipe criada com sucesso.');
+        } catch {
+            setError('Falha ao criar equipe no servidor.');
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return(
         <div className="Teams">
             <h1>Equipes</h1>
@@ -68,6 +114,31 @@ export function Teams({ selectedTeamId, onTeamChange }: TeamsProps){
                 ))}
             </select>
             {error && <p className="TeamError">{error}</p>}
+            {success && <p className="TeamSuccess">{success}</p>}
+
+            <form className="TeamForm" onSubmit={handleSubmit}>
+                <input
+                    className="TeamInput"
+                    type="text"
+                    name="name"
+                    placeholder="Nome da equipe"
+                    value={formData.name}
+                    onChange={handleChange}
+                    disabled={saving}
+                    required
+                />
+                <textarea
+                    className="TeamInput"
+                    name="description"
+                    placeholder="Descricao da equipe"
+                    value={formData.description}
+                    onChange={handleChange}
+                    disabled={saving}
+                />
+                <button className="TeamCreateButton" type="submit" disabled={saving}>
+                    {saving ? 'Criando...' : 'Criar equipe'}
+                </button>
+            </form>
         </div>
     )
 }

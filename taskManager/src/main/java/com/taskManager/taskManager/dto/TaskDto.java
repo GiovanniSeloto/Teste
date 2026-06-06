@@ -2,10 +2,8 @@ package com.taskManager.taskManager.dto;
 
 import com.taskManager.taskManager.enums.TaskStatus;
 import lombok.*;
-import org.springframework.validation.annotation.Validated;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Setter
 @Getter
@@ -20,4 +18,5 @@ public class TaskDto {
     private LocalDate startDate;
     private LocalDate endDate;
     private Integer teamId;
+    private Integer userId;
 }

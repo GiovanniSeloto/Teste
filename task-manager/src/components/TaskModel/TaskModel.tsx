@@ -1,7 +1,15 @@
 import "./TaskModel.css"
 import { userTask } from "../../api/Task";
+import { userApi } from "../../api/User";
 import type { TaskData } from "../../api/Task";
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+
+interface TaskUser {
+    id_user: number;
+    userName: string;
+    userEmail: string;
+    active: boolean;
+}
 
 interface TaskModalProps{
     isOpen: boolean;
@@ -17,12 +25,54 @@ export function TaskModal({isOpen, selectedTeamId, onClose, onTaskCreated}: Task
         description: '',
         startDate: '',
         endDate: '',
+        userId: '',
     });
 
+    const [users, setUsers] = useState<TaskUser[]>([]);
+    const [loadingUsers, setLoadingUsers] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    useEffect(() => {
+        if (!isOpen) {
+            return;
+        }
+
+        let isActive = true;
+        setLoadingUsers(true);
+
+        async function loadUsers() {
+            try {
+                const response = await userApi.getAll();
+
+                if (!isActive) {
+                    return;
+                }
+
+                setUsers(response.data);
+            } catch {
+                if (isActive) {
+                    setError('Falha ao carregar usuarios do servidor.');
+                }
+            } finally {
+                if (isActive) {
+                    setLoadingUsers(false);
+                }
+            }
+        }
+
+        loadUsers();
+
+        return () => {
+            isActive = false;
+        };
+    }, [isOpen]);
+
+    const selectedUser = useMemo(() => {
+        return users.find((user) => String(user.id_user) === formData.userId);
+    }, [formData.userId, users]);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({
             ...prev,
@@ -71,6 +121,18 @@ export function TaskModal({isOpen, selectedTeamId, onClose, onTaskCreated}: Task
             return;
         }
 
+        if (!formData.userId) {
+            setError('Selecione o usuario gerente que criara a tarefa');
+            setLoading(false);
+            return;
+        }
+
+        if (!selectedUser?.active) {
+            setError('Apenas usuario gerente pode criar tarefa');
+            setLoading(false);
+            return;
+        }
+
         try {
             const taskToCreate: TaskData = {
                 name: formData.name,
@@ -79,6 +141,7 @@ export function TaskModal({isOpen, selectedTeamId, onClose, onTaskCreated}: Task
                 startDate: formData.startDate,
                 endDate: formData.endDate,
                 teamId: selectedTeamId,
+                userId: Number(formData.userId),
             };
 
             await userTask.create(taskToCreate);
@@ -92,6 +155,7 @@ export function TaskModal({isOpen, selectedTeamId, onClose, onTaskCreated}: Task
                 description: '',
                 startDate: '',
                 endDate: '',
+                userId: '',
             });
 
             onClose();
@@ -139,6 +203,26 @@ export function TaskModal({isOpen, selectedTeamId, onClose, onTaskCreated}: Task
                         disabled={loading}
                         required
                     />
+                    <select
+                        name="userId"
+                        className="inputTex"
+                        value={formData.userId}
+                        onChange={handleChange}
+                        disabled={loading || loadingUsers}
+                        required
+                    >
+                        <option value="">
+                            {loadingUsers ? 'Carregando usuarios...' : 'Usuario gerente'}
+                        </option>
+                        {users.map((user) => (
+                            <option key={user.id_user} value={user.id_user}>
+                                {user.userName} {user.active ? '(gerente)' : '(nao gerente)'}
+                            </option>
+                        ))}
+                    </select>
+                    {selectedUser && !selectedUser.active && (
+                        <p className="formError">Apenas usuario gerente pode criar tarefa.</p>
+                    )}
                     <input
                         type="date"
                         name="startDate"
@@ -157,7 +241,7 @@ export function TaskModal({isOpen, selectedTeamId, onClose, onTaskCreated}: Task
                         disabled={loading}
                         required
                     />
-                    <button type="submit" className="adTask" disabled={loading}>
+                    <button type="submit" className="adTask" disabled={loading || loadingUsers || !selectedUser?.active}>
                         {loading ? 'Adicionando...' : 'Adicionar Tarefa'}
                     </button>
                 </form>

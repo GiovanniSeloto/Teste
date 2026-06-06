@@ -9,6 +9,7 @@ export interface TaskData {
     startDate?: string;
     endDate?: string;
     teamId?: number;
+    userId?: number;
 }
 
 export const userTask = {

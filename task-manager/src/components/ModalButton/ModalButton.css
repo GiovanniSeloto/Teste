@@ -36,6 +36,18 @@
     transform: translateY(0);
 }
 
+.ButtonRegister:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.ButtonRegister:disabled:hover {
+    background: white;
+    color: #667eea;
+    transform: none;
+    box-shadow: none;
+}
+
 /* Botão Criar Tarefa */
 .ButtonCreate {
     padding: 12px 30px;
@@ -174,6 +186,16 @@ form {
 .adTask:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.adTask:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.adTask:disabled:hover {
+    transform: none;
+    box-shadow: none;
 }
 
 .adTask:active {

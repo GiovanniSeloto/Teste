@@ -8,4 +8,5 @@ export interface TeamData {
 
 export const teamApi = {
     getAll: () => Client.get<TeamData[]>("/v1/team"),
+    create: (data: Omit<TeamData, "id_team">) => Client.post<TeamData>("/v1/team", data),
 }
