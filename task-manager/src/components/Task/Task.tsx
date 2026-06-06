@@ -5,6 +5,7 @@ import './Task.css';
 
 interface TaskProps {
     refreshKey?: number;
+    selectedTeamId?: number;
 }
 
 type TaskGroup = {
@@ -34,17 +35,29 @@ function getTaskList(data: unknown): TaskData[] {
     return [];
 }
 
-export function Task({ refreshKey = 0 }: TaskProps){
+export function Task({ refreshKey = 0, selectedTeamId }: TaskProps){
     const [tasks, setTasks] = useState<TaskData[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const hasSelectedTeam = selectedTeamId !== undefined;
 
     const requestTasks = useCallback(async () => {
-        const response = await userTask.getAll();
+        if (!hasSelectedTeam) {
+            return [];
+        }
+
+        const response = await userTask.getAll(selectedTeamId);
         return getTaskList(response.data);
-    }, []);
+    }, [hasSelectedTeam, selectedTeamId]);
 
     const fetchTasks = useCallback(async () => {
+        if (!hasSelectedTeam) {
+            setTasks([]);
+            setLoading(false);
+            setError('');
+            return;
+        }
+
         setLoading(true);
         setError('');
 
@@ -55,7 +68,7 @@ export function Task({ refreshKey = 0 }: TaskProps){
         } finally {
             setLoading(false);
         }
-    }, [requestTasks]);
+    }, [hasSelectedTeam, requestTasks]);
 
     useEffect(() => {
         let isActive = true;
@@ -130,12 +143,13 @@ export function Task({ refreshKey = 0 }: TaskProps){
         <div className="Task">
             <div className="TaskHeader">
                 <h1>Tarefas</h1>
-                <button className="ReloadTasks" type="button" onClick={fetchTasks} disabled={loading}>
+                <button className="ReloadTasks" type="button" onClick={fetchTasks} disabled={loading || !hasSelectedTeam}>
                     Atualizar
                 </button>
             </div>
 
             {error && <p className="TaskError">{error}</p>}
+            {!hasSelectedTeam && <p className="TaskFeedback">Selecione uma equipe para carregar as tarefas.</p>}
             {loading && <p className="TaskFeedback">Carregando tarefas...</p>}
 
             <div className="LisTask">
@@ -151,7 +165,7 @@ export function Task({ refreshKey = 0 }: TaskProps){
                                 <p className="TaskEmpty">{group.emptyText}</p>
                             ) : (
                                 group.tasks.map((task, index) => (
-                                    <article className="TaskItem" key={task.id ?? `${task.name}-${index}`}>
+                                    <article className="TaskItem" key={task.id ?? task.id_task ?? `${task.name}-${index}`}>
                                         <strong>{task.name}</strong>
                                         <p>{task.description}</p>
                                     </article>

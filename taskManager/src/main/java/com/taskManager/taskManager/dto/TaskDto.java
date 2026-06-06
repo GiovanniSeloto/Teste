@@ -10,13 +10,14 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 @AllArgsConstructor
+@NoArgsConstructor
 @ToString
 @Builder
-
 public class TaskDto {
     private String name;
     private String description;
     private TaskStatus status;
     private LocalDate startDate;
     private LocalDate endDate;
+    private Integer teamId;
 }

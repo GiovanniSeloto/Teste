@@ -6,6 +6,7 @@ import { Teams } from './components/Teams/Teams'
 
 function App() {
   const [taskRefreshKey, setTaskRefreshKey] = useState(0)
+  const [selectedTeamId, setSelectedTeamId] = useState<number>()
 
   const handleTaskCreated = () => {
     setTaskRefreshKey((currentKey) => currentKey + 1)
@@ -13,10 +14,10 @@ function App() {
 
   return (
     <div className='Content-Container'>
-        <Teams/>
+        <Teams selectedTeamId={selectedTeamId} onTeamChange={setSelectedTeamId}/>
       <div className='Content'>
-        <Task refreshKey={taskRefreshKey}/>
-        <ModalButton onTaskCreated={handleTaskCreated}/>
+        <Task refreshKey={taskRefreshKey} selectedTeamId={selectedTeamId}/>
+        <ModalButton selectedTeamId={selectedTeamId} onTaskCreated={handleTaskCreated}/>
       </div>
     </div>
   )

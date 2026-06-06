@@ -4,10 +4,11 @@ import type { TaskData } from "../../api/Task";
 import "./ModalButton.css";
 
 interface ModalButtonProps{
+    selectedTeamId?: number;
     onTaskCreated?: (task: TaskData) => void;
 }
 
-export function ModalButton({onTaskCreated}: ModalButtonProps){
+export function ModalButton({selectedTeamId, onTaskCreated}: ModalButtonProps){
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
     const openModal = () => {
@@ -27,12 +28,13 @@ export function ModalButton({onTaskCreated}: ModalButtonProps){
     return (
         <>
             <div className="ButtonArea">
-                <button className="ButtonRegister" onClick={openModal}>
+                <button className="ButtonRegister" onClick={openModal} disabled={selectedTeamId === undefined}>
                     Criar Tarefa
                 </button>
             </div>
             <TaskModal
                 isOpen={isModalOpen}
+                selectedTeamId={selectedTeamId}
                 onClose={closeModal}
                 onTaskCreated={handleTaskCreated}
             />

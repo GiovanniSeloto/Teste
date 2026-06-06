@@ -22,6 +22,13 @@
     font-size:15px;
 }
 
+.TeamError {
+    margin-top: 12px;
+    color: #dc2626;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
 .Content{
     flex:1;
     background:white;

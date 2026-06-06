@@ -18,8 +18,8 @@ public class TaskController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<TaskEntity> findAll() {
-        return taskServices.findAll();
+    public List<TaskEntity> findAll(@RequestParam(required = false) Integer teamId) {
+        return taskServices.findAll(teamId);
     }
 
     @PostMapping
